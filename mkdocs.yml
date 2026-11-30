@@ -1,5 +1,8 @@
-site_name: "UCS503 : Software Engineering : Project Template"
-site_url: https://tiet-ucs503.github.io/ucs503p-202627odd-template
+
+site_name: "UCS503 : Software Engineering : CampusFix"
+site_url: https://ajitattherate141005.github.io/ucs503p-202627-campusfix/
+site_description: "CampusFix - Smart Campus Grievance and Complaint Management System"
+site_author: "Ajit Singh"
 
 plugins:
 - search
@@ -46,14 +49,16 @@ theme:
   logo: assets/tiet-logo.svg
   favicon: assets/favicon.png
 
-repo_url: https://github.com/tiet-ucs503/ucs503p-202627odd-template
-repo_name: ucs503p-202627odd-template
-copyright: "Copyright &copy; 2025 <a href='https://bvraghav.com/'>Raghav B. Venkataramaiyer</a> &lt;<code style='color:inherit; background:transparent'>bv.raghav</code>&gt;"
+repo_url: https://github.com/Ajitattherate141005/ucs503p-202627-campusfix
+repo_name: CampusFix
+
+copyright: "CampusFix &copy; 2026 Ajit Singh | UCS503 Software Engineering | TIET Patiala | Original template by <a href='https://bvraghav.com/'>Raghav B. Venkataramaiyer</a>"
+
 extra:
   social:
   - icon: fontawesome/brands/github
-    link: https://github.com/tiet-ucs503/ucs503p-202627odd-template
-    name: Git Repo for UCS503P Project Template
+    link: https://github.com/Ajitattherate141005/ucs503p-202627-campusfix
+    name: CampusFix GitHub Repository
 
 extra_css:
   - assets/stylesheets/extra.css
@@ -69,6 +74,7 @@ markdown_extensions:
   - attr_list
   - toc:
       permalink: true
+      toc_depth: 4
   - footnotes
   - pymdownx.arithmatex:
       generic: true
@@ -97,7 +103,4 @@ markdown_extensions:
   - pymdownx.keys
   - pymdownx.mark
   - pymdownx.tilde
-  # - mkdocs-click
-  - toc:
-      toc_depth: 4
   - sane_lists
