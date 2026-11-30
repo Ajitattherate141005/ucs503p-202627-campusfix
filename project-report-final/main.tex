@@ -1,0 +1,1908 @@
+
+\documentclass[11pt,a4paper]{report}
+
+% ==================================================
+% PACKAGES
+% ==================================================
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=25mm]{geometry}
+\usepackage{graphicx}
+\usepackage{amsmath}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{booktabs}
+\usepackage{float}
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{tikz}
+\usepackage{hyperref}
+
+\usetikzlibrary{
+  arrows.meta,
+  positioning,
+  shapes.geometric,
+  fit
+}
+
+% ==================================================
+% PROJECT DETAILS
+% ==================================================
+
+\newcommand{\StudentName}{Ajit Singh}
+\newcommand{\RollNumber}{1024030329}
+\newcommand{\FacultyName}{Dr. Jhonsy Bansal}
+\newcommand{\CourseName}{UCS503 - Software Engineering}
+\newcommand{\ProjectName}{CampusFix}
+\newcommand{\EvaluationType}{Final Project Evaluation}
+
+% ==================================================
+% DOCUMENT FORMATTING
+% ==================================================
+
+\definecolor{primary}{HTML}{19344D}
+\definecolor{lightblue}{HTML}{EDF3F8}
+\definecolor{lightgreen}{HTML}{E9F5ED}
+\definecolor{lightgray}{HTML}{F3F4F6}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=black,
+  citecolor=primary,
+  urlcolor=primary,
+  pdftitle={CampusFix Project Report},
+  pdfauthor={Ajit Singh}
+}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\setlength{\headheight}{15pt}
+
+\renewcommand{\arraystretch}{1.3}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{UCS503 - Software Engineering}
+\fancyhead[R]{CampusFix}
+\fancyfoot[C]{\thepage}
+
+\renewcommand{\headrulewidth}{0.4pt}
+
+\fancypagestyle{plain}{
+  \fancyhf{}
+  \fancyhead[L]{UCS503 - Software Engineering}
+  \fancyhead[R]{CampusFix}
+  \fancyfoot[C]{\thepage}
+}
+
+\titleformat{\chapter}[display]
+  {\normalfont\bfseries\Large}
+  {\chaptertitlename\ \thechapter}
+  {10pt}
+  {\Huge}
+
+\titlespacing*{\chapter}{0pt}{0pt}{20pt}
+
+% ==================================================
+% DIAGRAM STYLES
+% ==================================================
+
+\tikzset{
+  process/.style={
+    rectangle,
+    rounded corners=3pt,
+    draw=primary,
+    fill=lightblue,
+    minimum height=10mm,
+    text width=38mm,
+    align=center,
+    font=\small
+  },
+  usecase/.style={
+    ellipse,
+    draw=primary,
+    fill=lightblue,
+    text width=32mm,
+    minimum height=10mm,
+    align=center,
+    font=\small
+  },
+  decision/.style={
+    diamond,
+    aspect=2.2,
+    draw=primary,
+    fill=orange!12,
+    align=center,
+    font=\small
+  },
+  entity/.style={
+    rectangle,
+    draw=primary,
+    fill=lightgray,
+    align=left,
+    inner sep=7pt,
+    font=\small
+  },
+  terminal/.style={
+    rectangle,
+    rounded corners=8pt,
+    draw=primary,
+    fill=lightgreen,
+    minimum height=9mm,
+    minimum width=25mm,
+    align=center,
+    font=\small
+  },
+  arrow/.style={
+    -{Stealth},
+    thick,
+    draw=primary
+  }
+}
+
+% ==================================================
+% DOCUMENT START
+% ==================================================
+
+\begin{document}
+
+% ==================================================
+% TITLE PAGE
+% ==================================================
+
+\begin{titlepage}
+
+\centering
+
+{\Large\bfseries \CourseName\par}
+
+\vspace{15mm}
+
+\rule{\textwidth}{1pt}
+
+\vspace{12mm}
+
+{\Huge\bfseries \ProjectName\par}
+
+\vspace{6mm}
+
+{\LARGE
+Smart Campus Grievance and\\
+Complaint Management System
+\par}
+
+\vspace{12mm}
+
+\rule{\textwidth}{1pt}
+
+\vspace{16mm}
+
+{\large\bfseries Project Report\par}
+
+\vspace{15mm}
+
+{\large\bfseries Submitted by\par}
+
+\vspace{4mm}
+
+{\large
+\texttt{\RollNumber}\quad \StudentName
+\par}
+
+\vspace{5mm}
+
+{\large Individual Project\par}
+
+{\large BE Third Year, COE\par}
+
+\vspace{15mm}
+
+{\large\bfseries Under the Guidance of\par}
+
+\vspace{4mm}
+
+{\large \FacultyName\par}
+
+\vfill
+
+{\large \EvaluationType\par}
+
+\vspace{4mm}
+
+{\large\bfseries
+Computer Science and Engineering Department
+\par}
+
+\vspace{4mm}
+
+{\large
+Thapar Institute of Engineering and Technology,\\
+Patiala
+\par}
+
+\vspace{5mm}
+
+{\large November 2026\par}
+
+\end{titlepage}
+
+% ==================================================
+% TABLE OF CONTENTS
+% ==================================================
+
+\pagenumbering{roman}
+
+\tableofcontents
+
+\clearpage
+
+\pagenumbering{arabic}
+
+% ==================================================
+% CHAPTER 1: INTRODUCTION
+% ==================================================
+
+\chapter{Introduction}
+
+\section{Background and Context}
+
+Educational institutions accommodate a large number
+of students who depend on campus infrastructure
+and administrative services in their daily lives.
+
+Problems related to electricity, internet connectivity,
+water supply, cleanliness, furniture and hostel
+facilities require an effective complaint reporting
+and resolution mechanism.
+
+Traditional complaint reporting methods, including
+verbal communication and manually maintained records,
+may create difficulties in monitoring complaints and
+tracking their resolution.
+
+CampusFix is a web-based campus grievance and complaint
+management system designed to provide a centralized
+platform for registering, managing and monitoring
+campus-related complaints.
+
+The application establishes a structured communication
+mechanism between students and administrators through
+separate role-based interfaces.
+
+Students can register accounts, authenticate themselves,
+submit complaints and monitor their status.
+Administrators can review complaints, access summary
+statistics and update complaint resolution status.
+
+The project demonstrates the practical application
+of Software Engineering principles, including
+requirement analysis, system architecture, UML
+modelling, database design, software implementation
+and functional testing.
+
+\subsection{Problem Statement}
+
+Students may encounter difficulties in reporting
+campus infrastructure problems when complaint
+management relies on informal communication
+or fragmented record-keeping.
+
+The motivating problems include:
+
+\begin{itemize}
+
+\item Lack of centralized complaint records.
+
+\item Difficulty tracking the status of submitted complaints.
+
+\item Limited visibility into complaint resolution.
+
+\item Inefficient communication between students
+and administrators.
+
+\item Difficulty maintaining historical complaint records.
+
+\item Lack of structured complaint categorization.
+
+\end{itemize}
+
+CampusFix addresses these potential problems by
+providing a digital platform through which complaints
+can be submitted, monitored and managed.
+
+The system is developed as a local academic prototype
+and is not intended to replace the existing
+institutional grievance management infrastructure.
+
+\section{Project Objectives}
+
+\begin{enumerate}
+
+\item \textbf{Centralized Complaint Management:}
+
+Develop a web-based application that enables students
+to register and monitor campus-related complaints.
+
+\item \textbf{User Authentication:}
+
+Provide separate student and administrator access
+using session-based authentication and role-based
+authorization.
+
+\item \textbf{Complaint Tracking:}
+
+Allow students to view complaint history and monitor
+current complaint status.
+
+\item \textbf{Administrative Management:}
+
+Provide administrators with complaint monitoring,
+searching, filtering and status modification features.
+
+\item \textbf{Persistent Data Storage:}
+
+Implement a relational database for storing user
+accounts and complaint records.
+
+\item \textbf{Software Engineering Modelling:}
+
+Represent the system using appropriate UML diagrams,
+database models and an SDLC methodology.
+
+\item \textbf{Functional Verification:}
+
+Successfully demonstrate the principal student-to-
+administrator complaint management workflow before
+project evaluation.
+
+\end{enumerate}
+
+The project objectives are limited to the development
+and demonstration of a functional academic prototype
+within the semester evaluation period.
+
+% ==================================================
+% CHAPTER 2: METHODOLOGY AND DESIGN
+% ==================================================
+
+\chapter{Methodology and Design}
+
+\section{System Architecture}
+
+CampusFix follows a three-layer logical architecture
+consisting of the presentation layer, application
+layer and data layer.
+
+The separation of responsibilities improves the
+organization and maintainability of the system.
+
+\subsection{High-Level Design}
+
+The presentation layer provides the interface through
+which users interact with the system.
+
+The application layer handles authentication,
+authorization, input validation, business logic
+and database operations.
+
+The data layer maintains persistent user and
+complaint records using SQLite.
+
+\begin{figure}[H]
+\centering
+
+\begin{tikzpicture}[node distance=12mm]
+
+\node[process,text width=75mm] (frontend)
+{Presentation Layer\\
+HTML, CSS and Jinja Templates};
+
+\node[process,text width=75mm,below=of frontend]
+(backend)
+{Application Layer\\Python Flask};
+
+\node[process,text width=75mm,below=of backend]
+(database)
+{Data Layer\\SQLite Database};
+
+\draw[<->,thick] (frontend)
+--node[right,font=\small]{HTTP}(backend);
+
+\draw[<->,thick] (backend)
+--node[right,font=\small]{SQL}(database);
+
+\end{tikzpicture}
+
+\caption{High-Level System Architecture}
+\label{fig:architecture}
+
+\end{figure}
+
+Figure~\ref{fig:architecture} illustrates the
+interaction between the user interface, application
+server and relational database.
+
+\subsection{Technical Stack}
+
+\begin{itemize}
+
+\item \textbf{Framework/Language:}
+Python and Flask are used for implementing the
+server-side application and business logic
+\cite{python,flask}.
+
+\item \textbf{Frontend:}
+HTML, CSS and Jinja templates are used to implement
+the web interface.
+
+\item \textbf{Database:}
+SQLite is used for persistent relational data
+storage \cite{sqlite}.
+
+\item \textbf{Tools:}
+Python runtime, command-line terminal, web browser
+and Overleaf are used for execution, testing and
+documentation.
+
+\item \textbf{Libraries:}
+Flask, Werkzeug and Python SQLite utilities support
+application development, authentication and
+database operations.
+
+\item \textbf{Modelling Tools:}
+UML modelling concepts and LaTeX TikZ are used
+for representing system design \cite{uml,tikz}.
+
+\end{itemize}
+
+\section{Software Requirements Specification}
+
+\subsection{Functional Requirements}
+
+\begin{table}[H]
+\centering
+\small
+
+\begin{tabularx}{\textwidth}{|l|X|}
+
+\hline
+\textbf{ID} & \textbf{Functional Requirement}\\
+\hline
+
+FR-01 & Student account registration.\\
+\hline
+
+FR-02 & Student and administrator authentication.\\
+\hline
+
+FR-03 & Submission of campus-related complaints.\\
+\hline
+
+FR-04 & Display of student complaint history.\\
+\hline
+
+FR-05 & Administrator access to complaint records.\\
+\hline
+
+FR-06 & Complaint status modification.\\
+\hline
+
+FR-07 & Complaint searching and filtering.\\
+\hline
+
+FR-08 & Dashboard summary statistics.\\
+\hline
+
+FR-09 & Persistent database storage.\\
+\hline
+
+FR-10 & User logout functionality.\\
+\hline
+
+\end{tabularx}
+
+\caption{Functional Requirements of CampusFix}
+\label{tab:functional}
+
+\end{table}
+
+\subsection{Non-Functional Requirements}
+
+\begin{table}[H]
+\centering
+\small
+
+\begin{tabularx}{\textwidth}{|l|X|}
+
+\hline
+\textbf{Requirement} & \textbf{Description}\\
+\hline
+
+Security &
+Password hashing, authentication and role-based
+access control.\\
+\hline
+
+Usability &
+Clear navigation and understandable complaint
+submission forms.\\
+\hline
+
+Reliability &
+Persistent storage of complaint records.\\
+\hline
+
+Maintainability &
+Separation of application logic, templates
+and stylesheets.\\
+\hline
+
+Portability &
+Execution on operating systems supporting Python.\\
+\hline
+
+Performance &
+Responsive interaction during local demonstration.\\
+\hline
+
+\end{tabularx}
+
+\caption{Non-Functional Requirements}
+
+\end{table}
+
+Formal security, accessibility and performance
+benchmarks have not been conducted.
+
+\subsection{Hardware Requirements}
+
+\begin{itemize}
+
+\item Desktop computer or laptop.
+\item Recommended RAM of 4 GB or above.
+\item Storage space for Python and application files.
+\item Standard keyboard and display.
+
+\end{itemize}
+
+\subsection{Software Requirements}
+
+\begin{itemize}
+
+\item Windows, Linux or macOS.
+\item Python 3.
+\item Flask framework.
+\item SQLite database.
+\item Modern web browser.
+\item Source code editor.
+
+\end{itemize}
+
+% ==================================================
+% SDLC MODEL
+% ==================================================
+
+\section{Software Development Life Cycle}
+
+An iterative development model is suitable for
+CampusFix because the application can be developed
+in functional increments and refined after testing.
+
+The following diagram represents the proposed
+development methodology.
+
+\begin{figure}[H]
+\centering
+
+\begin{tikzpicture}[node distance=7mm]
+
+\node[process] (r)
+{Requirement Analysis};
+
+\node[process,below=of r] (d)
+{System Design};
+
+\node[process,below=of d] (i)
+{Implementation};
+
+\node[process,below=of i] (t)
+{Software Testing};
+
+\node[process,below=of t] (p)
+{Local Deployment};
+
+\node[process,below=of p] (m)
+{Maintenance and Refinement};
+
+\draw[arrow] (r)--(d);
+\draw[arrow] (d)--(i);
+\draw[arrow] (i)--(t);
+\draw[arrow] (t)--(p);
+\draw[arrow] (p)--(m);
+
+\draw[arrow] (m.east)
+-- ++(20mm,0) |- (r.east);
+
+\end{tikzpicture}
+
+\caption{Iterative Software Development Life Cycle}
+
+\end{figure}
+
+The major phases of the proposed development
+methodology are:
+
+\begin{enumerate}
+
+\item \textbf{Requirement Analysis:}
+Identification of users, objectives and functional
+requirements.
+
+\item \textbf{System Design:}
+Preparation of UML models, architecture and
+database structure.
+
+\item \textbf{Implementation:}
+Development of authentication, complaint management
+and administrative modules.
+
+\item \textbf{Testing:}
+Verification of the principal application workflow.
+
+\item \textbf{Deployment:}
+Execution of the application on a local server.
+
+\item \textbf{Maintenance:}
+Identification of future improvements and
+potential defects.
+
+\end{enumerate}
+
+% ==================================================
+% UML MODELLING
+% ==================================================
+
+\section{UML Modelling}
+
+Unified Modeling Language provides a standardized
+approach for visualizing the structure and
+behaviour of software systems \cite{uml}.
+
+The following diagrams describe the functional
+and conceptual design of CampusFix.
+
+\subsection{Use Case Diagram}
+
+The two principal actors of the application are
+Student and Administrator.
+
+Students can register accounts, authenticate
+themselves, submit complaints and track their
+complaint status.
+
+Administrators can authenticate themselves,
+review complaints, search records and update
+complaint status.
+
+\begin{figure}[H]
+\centering
+
+\resizebox{0.92\textwidth}{!}{
+
+\begin{tikzpicture}
+
+\node[usecase] (u1) at (0,4.5)
+{Register Account};
+
+\node[usecase] (u2) at (0,3)
+{Login};
+
+\node[usecase] (u3) at (0,1.5)
+{Submit Complaint};
+
+\node[usecase] (u4) at (0,0)
+{Track Complaint};
+
+\node[usecase] (u5) at (0,-1.5)
+{View All Complaints};
+
+\node[usecase] (u6) at (0,-3)
+{Update Status};
+
+\node[usecase] (u7) at (0,-4.5)
+{Search and Filter};
+
+\node[
+  draw=primary,
+  dashed,
+  inner sep=6mm,
+  fit=(u1)(u2)(u3)(u4)(u5)(u6)(u7),
+  label=above:{CampusFix System}
+] {};
+
+% Student actor
+
+\draw (-5,2) circle (0.25);
+
+\draw (-5,1.75)--(-5,0.85);
+
+\draw (-5.45,1.4)--(-4.55,1.4);
+
+\draw (-5,0.85)--(-5.4,0.2);
+
+\draw (-5,0.85)--(-4.6,0.2);
+
+\node at (-5,-0.3) {Student};
+
+% Administrator actor
+
+\draw (5,0) circle (0.25);
+
+\draw (5,-0.25)--(5,-1.15);
+
+\draw (4.55,-0.6)--(5.45,-0.6);
+
+\draw (5,-1.15)--(4.6,-1.8);
+
+\draw (5,-1.15)--(5.4,-1.8);
+
+\node at (5,-2.3) {Administrator};
+
+% Student associations
+
+\draw (-4.55,1.4)--(u1.west);
+
+\draw (-4.55,1.4)--(u2.west);
+
+\draw (-4.55,1.4)--(u3.west);
+
+\draw (-4.55,1.4)--(u4.west);
+
+\draw (-4.55,1.4)--(u7.west);
+
+% Administrator associations
+
+\draw (4.55,-0.6)--(u2.east);
+
+\draw (4.55,-0.6)--(u5.east);
+
+\draw (4.55,-0.6)--(u6.east);
+
+\draw (4.55,-0.6)--(u7.east);
+
+\end{tikzpicture}
+
+}
+
+\caption{Use Case Diagram of CampusFix}
+
+\end{figure}
+
+\clearpage
+
+% ==================================================
+% CLASS DIAGRAM
+% ==================================================
+
+\subsection{Class Diagram}
+
+The class diagram describes the conceptual
+organization of the principal entities and their
+relationships.
+
+The Flask application uses function-based routes.
+Therefore, the classes shown below represent the
+logical domain model rather than literal Python
+class definitions.
+
+\begin{figure}[H]
+\centering
+
+\resizebox{0.95\textwidth}{!}{
+
+\begin{tikzpicture}
+
+\node[entity] (user) at (0,0) {
+
+\begin{tabular}{l}
+
+\multicolumn{1}{c}{\textbf{User}}\\
+\hline
+
+-id : Integer\\
+-name : String\\
+-email : String\\
+-passwordHash : String\\
+-role : String\\
+
+\hline
+
++register()\\
++login()\\
++logout()
+
+\end{tabular}
+
+};
+
+\node[entity] (complaint) at (6.2,0) {
+
+\begin{tabular}{l}
+
+\multicolumn{1}{c}{\textbf{Complaint}}\\
+\hline
+
+-id : Integer\\
+-userId : Integer\\
+-title : String\\
+-category : String\\
+-location : String\\
+-description : String\\
+-status : String\\
+
+\hline
+
++submit()\\
++updateStatus()
+
+\end{tabular}
+
+};
+
+\node[entity] (controller) at (3.1,-5.5) {
+
+\begin{tabular}{l}
+
+\multicolumn{1}{c}
+{\textbf{Complaint Controller}}\\
+
+\hline
+
++createComplaint()\\
++getComplaints()\\
++filterComplaints()\\
++updateComplaintStatus()\\
++getStatistics()
+
+\end{tabular}
+
+};
+
+\draw[thick] (user.east)
+--node[pos=0.15,above]{1}
+node[pos=0.85,above]{0..*}
+node[below]{submits}
+(complaint.west);
+
+\draw[arrow,dashed]
+(controller.north west)--(user.south);
+
+\draw[arrow,dashed]
+(controller.north east)--(complaint.south);
+
+\end{tikzpicture}
+
+}
+
+\caption{Conceptual Class Diagram}
+
+\end{figure}
+
+The User entity represents students and administrators.
+The Complaint entity represents submitted issues.
+The Complaint Controller represents the logical
+operations responsible for complaint management.
+
+A user can submit multiple complaints, whereas
+each complaint is associated with a single user.
+
+\clearpage
+
+% ==================================================
+% ACTIVITY DIAGRAM
+% ==================================================
+
+\subsection{Activity Diagram}
+
+The activity diagram illustrates the workflow
+from student authentication to complaint resolution.
+
+\begin{figure}[H]
+\centering
+
+\resizebox{!}{0.65\textheight}{
+
+\begin{tikzpicture}[node distance=6mm]
+
+\node[circle,fill=primary,minimum size=4mm]
+(start) {};
+
+\node[process,below=of start]
+(login) {Student Login};
+
+\node[process,below=of login]
+(form) {Enter Complaint Details};
+
+\node[decision,below=of form]
+(valid) {Valid Input?};
+
+\node[process,below=of valid]
+(save) {Save Complaint};
+
+\node[process,below=of save]
+(admin) {Administrator Reviews Complaint};
+
+\node[process,below=of admin]
+(update) {Update Complaint Status};
+
+\node[process,below=of update]
+(view) {Student Views Updated Status};
+
+\node[
+  circle,
+  draw=primary,
+  thick,
+  minimum size=5mm,
+  below=of view
+] (end) {};
+
+\fill[primary] (end.center) circle (1.4mm);
+
+\draw[arrow] (start)--(login);
+
+\draw[arrow] (login)--(form);
+
+\draw[arrow] (form)--(valid);
+
+\draw[arrow] (valid)
+--node[right]{Yes}(save);
+
+\draw[arrow] (valid.east)
+--++(20mm,0)
+node[right]{No}
+|- (form.east);
+
+\draw[arrow] (save)--(admin);
+
+\draw[arrow] (admin)--(update);
+
+\draw[arrow] (update)--(view);
+
+\draw[arrow] (view)--(end);
+
+\end{tikzpicture}
+
+}
+
+\caption{Complaint Management Activity Diagram}
+
+\end{figure}
+
+Invalid complaint input is returned to the submission
+stage for correction. Valid complaints are stored
+in the database and made available for administrative
+review.
+
+\clearpage
+
+% ==================================================
+% SEQUENCE DIAGRAM
+% ==================================================
+
+\subsection{Sequence Diagram}
+
+The sequence diagram represents interactions
+between the student, Flask application, database
+and administrator.
+
+Authenticated user sessions are assumed.
+
+\begin{figure}[H]
+\centering
+
+\resizebox{\textwidth}{!}{
+
+\begin{tikzpicture}[font=\small]
+
+\node[process,text width=22mm]
+at (0,0) {Student};
+
+\node[process,text width=22mm]
+at (4,0) {Flask Server};
+
+\node[process,text width=22mm]
+at (8,0) {Database};
+
+\node[process,text width=22mm]
+at (12,0) {Admin};
+
+\foreach \x in {0,4,8,12}{
+
+\draw[dashed,gray] (\x,-0.7)--(\x,-12);
+
+}
+
+\draw[arrow] (0,-1)--node[above]
+{Submit Complaint}(4,-1);
+
+\draw[arrow] (4,-2)--node[above]
+{INSERT Record}(8,-2);
+
+\draw[arrow,dashed] (8,-3)--node[above]
+{Success}(4,-3);
+
+\draw[arrow,dashed] (4,-4)--node[above]
+{Confirmation}(0,-4);
+
+\draw[arrow] (12,-5)--node[above]
+{Update Status}(4,-5);
+
+\draw[arrow] (4,-6)--node[above]
+{UPDATE Record}(8,-6);
+
+\draw[arrow,dashed] (8,-7)--node[above]
+{Success}(4,-7);
+
+\draw[arrow,dashed] (4,-8)--node[above]
+{Confirmation}(12,-8);
+
+\draw[arrow] (0,-9)--node[above]
+{View Dashboard}(4,-9);
+
+\draw[arrow] (4,-10)--node[above]
+{SELECT Records}(8,-10);
+
+\draw[arrow,dashed] (8,-11)--node[above]
+{Updated Records}(4,-11);
+
+\draw[arrow,dashed] (4,-12)--node[above]
+{Display Status}(0,-12);
+
+\end{tikzpicture}
+
+}
+
+\caption{Complaint Management Sequence Diagram}
+
+\end{figure}
+
+The sequence illustrates how the application server
+coordinates complaint submission, database storage,
+administrative updates and student-side retrieval.
+
+% ==================================================
+% STATE DIAGRAM
+% ==================================================
+
+\subsection{State Diagram}
+
+A newly submitted complaint receives the Open status.
+
+The administrator may update the complaint to
+In Progress or Resolved. Previously resolved
+complaints may also be reopened.
+
+\begin{figure}[H]
+\centering
+
+\resizebox{0.95\textwidth}{!}{
+
+\begin{tikzpicture}[node distance=12mm]
+
+\node[terminal] (o) {Open};
+
+\node[terminal,right=of o] (p)
+{In Progress};
+
+\node[terminal,right=of p] (r)
+{Resolved};
+
+\node[circle,fill=primary,minimum size=4mm,
+left=of o] (start) {};
+
+\draw[arrow] (start)--(o);
+
+\draw[<->,thick] (o)--(p);
+
+\draw[<->,thick] (p)--(r);
+
+\draw[<->,thick]
+(o.south) to[bend right=35] (r.south);
+
+\end{tikzpicture}
+
+}
+
+\caption{Complaint Status State Diagram}
+
+\end{figure}
+
+% ==================================================
+% DATABASE DESIGN
+% ==================================================
+
+\section{Database Design}
+
+CampusFix uses SQLite for maintaining persistent
+user and complaint records.
+
+The relational database consists of two principal
+entities: Users and Complaints.
+
+A single user may submit multiple complaints,
+whereas each complaint belongs to one user.
+
+\subsection{Entity Relationship Diagram}
+
+\begin{figure}[H]
+\centering
+
+\resizebox{0.9\textwidth}{!}{
+
+\begin{tikzpicture}
+
+\node[entity] (users) at (0,0) {
+
+\begin{tabular}{l}
+
+\multicolumn{1}{c}{\textbf{USERS}}\\
+
+\hline
+
+PK: id\\
+name\\
+email (Unique)\\
+password (Hash)\\
+role
+
+\end{tabular}
+
+};
+
+\node[entity] (complaints) at (7,0) {
+
+\begin{tabular}{l}
+
+\multicolumn{1}{c}{\textbf{COMPLAINTS}}\\
+
+\hline
+
+PK: id\\
+FK: user\_id\\
+title\\
+category\\
+location\\
+description\\
+status\\
+created\\
+updated
+
+\end{tabular}
+
+};
+
+\draw[thick] (users.east)
+--node[above]{One-to-Many}
+node[pos=0.1,below]{1}
+node[pos=0.9,below]{0..N}
+(complaints.west);
+
+\end{tikzpicture}
+
+}
+
+\caption{Entity Relationship Diagram of CampusFix}
+
+\end{figure}
+
+\subsection{Database Tables}
+
+\begin{table}[H]
+\centering
+\small
+
+\begin{tabularx}{\textwidth}{|l|l|X|}
+
+\hline
+
+\textbf{Field} &
+\textbf{Type} &
+\textbf{Description}\\
+
+\hline
+id & INTEGER & Primary key\\
+\hline
+name & TEXT & User name\\
+\hline
+email & TEXT & Unique email address\\
+\hline
+password & TEXT & Hashed password\\
+\hline
+role & TEXT & Student or administrator\\
+\hline
+
+\end{tabularx}
+
+\caption{Users Table Structure}
+
+\end{table}
+
+\begin{table}[H]
+\centering
+\small
+
+\begin{tabularx}{\textwidth}{|l|l|X|}
+
+\hline
+
+\textbf{Field} &
+\textbf{Type} &
+\textbf{Description}\\
+
+\hline
+id & INTEGER & Complaint identifier\\
+\hline
+user\_id & INTEGER & Foreign key\\
+\hline
+title & TEXT & Complaint title\\
+\hline
+category & TEXT & Complaint category\\
+\hline
+location & TEXT & Location of issue\\
+\hline
+description & TEXT & Complaint details\\
+\hline
+status & TEXT & Current complaint status\\
+\hline
+created & TIMESTAMP & Creation timestamp\\
+\hline
+updated & TIMESTAMP & Update timestamp\\
+\hline
+
+\end{tabularx}
+
+\caption{Logical Complaints Table Structure}
+
+\end{table}
+
+% ==================================================
+% IMPLEMENTATION DETAILS
+% ==================================================
+
+\section{Implementation Details}
+
+\subsection{Module 1: Core Functionality}
+
+The core functionality of CampusFix consists of
+authentication, complaint management and
+administrative operations.
+
+\textbf{Authentication Module}
+
+The authentication module provides registration,
+login and logout functionality.
+
+Passwords are stored using hashing rather than
+plain-text representation.
+
+Session-based authentication is used to maintain
+the authenticated user's session.
+
+Role-based authorization distinguishes between
+student and administrator access.
+
+\textbf{Complaint Management Module}
+
+Students submit complaints through a structured
+web form containing:
+
+\begin{itemize}
+
+\item Complaint title.
+\item Complaint category.
+\item Location of the issue.
+\item Detailed description.
+
+\end{itemize}
+
+The application validates the submitted information
+before storing the complaint in the database.
+
+The complaint is associated with the authenticated
+student account and assigned an initial status.
+
+Students can subsequently access their complaint
+history and monitor status changes.
+
+\textbf{Administrator Module}
+
+Administrators can access complaint records
+submitted by students.
+
+The administrative dashboard provides complaint
+monitoring and status modification functionality.
+
+The available complaint statuses are:
+
+\begin{itemize}
+
+\item Open.
+\item In Progress.
+\item Resolved.
+
+\end{itemize}
+
+Updated complaint information is stored in the
+database and becomes available to the student
+through the dashboard.
+
+\subsection{Module 2: Secondary Features}
+
+The secondary features improve application
+usability, organization and maintainability.
+
+\begin{itemize}
+
+\item \textbf{Search and Filtering:}
+Allows users to locate relevant complaint records
+using available search and filter options.
+
+\item \textbf{Dashboard Statistics:}
+Displays summary information about complaints
+and their resolution status.
+
+\item \textbf{Input Validation:}
+Validates required form fields and permitted
+complaint values.
+
+\item \textbf{Persistent Storage:}
+Maintains user accounts and complaint records
+using SQLite.
+
+\item \textbf{Security Mechanisms:}
+Includes password hashing, session management,
+role-based authorization and parameterized
+database queries.
+
+\item \textbf{Responsive Interface:}
+Provides an interface intended for different
+desktop and mobile screen sizes.
+
+\end{itemize}
+
+\subsection{Application Execution}
+
+The application can be executed locally after
+installing the required Python dependencies.
+
+The following command installs the necessary
+dependencies:
+
+\begin{verbatim}
+pip install -r requirements.txt
+\end{verbatim}
+
+The application server can be started using:
+
+\begin{verbatim}
+python app.py
+\end{verbatim}
+
+After starting the server, the website is
+accessible through the following local address:
+
+\begin{center}
+
+\url{http://127.0.0.1:5000}
+
+\end{center}
+
+A Windows batch file is also provided to
+simplify application startup.
+
+% ==================================================
+% CHAPTER 3: RESULTS AND EVALUATION
+% ==================================================
+
+\chapter{Results and Evaluation}
+
+\section{Testing Methodology}
+
+Software testing was performed to verify
+the principal functional workflow of the
+CampusFix application.
+
+The completed verification was based on manual
+interaction with the locally running website.
+
+\begin{itemize}
+
+\item \textbf{Unit Testing:}
+
+Automated unit tests are proposed for future
+verification of individual authentication,
+validation and database functions.
+
+\item \textbf{Integration Testing:}
+
+Manual verification was performed to confirm
+interaction between the user interface,
+application server and database during
+the complaint management workflow.
+
+\item \textbf{Performance Testing:}
+
+Formal response-time and throughput benchmarking
+has not been conducted.
+
+\item \textbf{User Testing:}
+
+The application was manually operated using
+student and administrator demonstration accounts.
+
+\end{itemize}
+
+\subsection{Functional Test Cases}
+
+\begin{table}[H]
+\centering
+\small
+
+\begin{tabularx}{\textwidth}{|l|X|l|}
+
+\hline
+
+\textbf{Test ID} &
+\textbf{Test Scenario} &
+\textbf{Result}\\
+
+\hline
+
+TC-01 &
+Local website opens successfully &
+Pass\\
+
+\hline
+
+TC-02 &
+Student authentication succeeds &
+Pass\\
+
+\hline
+
+TC-03 &
+Student submits a new complaint &
+Pass\\
+
+\hline
+
+TC-04 &
+Student logs out successfully &
+Pass\\
+
+\hline
+
+TC-05 &
+Administrator authentication succeeds &
+Pass\\
+
+\hline
+
+TC-06 &
+Administrator changes complaint status
+to Resolved &
+Pass\\
+
+\hline
+
+TC-07 &
+Student views updated complaint status &
+Pass\\
+
+\hline
+
+\end{tabularx}
+
+\caption{Manual Functional Testing Results}
+\label{tab:testing}
+
+\end{table}
+
+The results presented in Table~\ref{tab:testing}
+represent the seven successfully reported
+manual demonstration checks.
+
+These results do not represent exhaustive
+verification of every application feature.
+
+\subsection{Additional Proposed Test Cases}
+
+\begin{table}[H]
+\centering
+\small
+
+\begin{tabularx}{\textwidth}{|l|X|X|}
+
+\hline
+
+\textbf{ID} &
+\textbf{Scenario} &
+\textbf{Expected Result}\\
+
+\hline
+TC-08 & Incorrect password &
+Login rejected\\
+
+\hline
+TC-09 & Duplicate email &
+Registration rejected\\
+
+\hline
+TC-10 & Unauthorized admin access &
+Access denied\\
+
+\hline
+TC-11 & Invalid complaint input &
+Submission rejected\\
+
+\hline
+TC-12 & Application restart &
+Database records retained\\
+
+\hline
+TC-13 & Search and filtering &
+Matching records displayed\\
+
+\hline
+TC-14 & Different student accounts &
+Complaint records remain isolated\\
+
+\hline
+
+\end{tabularx}
+
+\caption{Additional Proposed Verification Scenarios}
+
+\end{table}
+
+The additional scenarios are proposed tests
+and have not been included in the completed
+manual test pass rate.
+
+% ==================================================
+% PERFORMANCE METRICS
+% ==================================================
+
+\section{Performance Metrics}
+
+The current project evaluation focuses on
+functional correctness during local execution.
+
+\begin{table}[H]
+\centering
+\small
+
+\begin{tabular}{|l|r|r|}
+
+\hline
+
+\textbf{Metric} &
+\textbf{Target} &
+\textbf{Achieved}\\
+
+\hline
+Manual Test Cases & 7 & 7\\
+\hline
+Passed Test Cases & 7 & 7\\
+\hline
+Failed Test Cases & 0 & 0\\
+\hline
+Manual Test Pass Rate & 100\% & 100\%\\
+\hline
+Response Time & Not set & Not measured\\
+\hline
+Throughput & Not set & Not measured\\
+\hline
+
+\end{tabular}
+
+\caption{Functional Evaluation Results Summary}
+\label{tab:performance}
+
+\end{table}
+
+The manual test pass rate is calculated as:
+
+\[
+\text{Pass Rate} =
+\frac{\text{Passed Test Cases}}
+{\text{Executed Test Cases}}
+\times 100
+\]
+
+For the completed manual demonstration:
+
+\[
+\text{Pass Rate}
+=
+\frac{7}{7}\times 100
+=
+100\%
+\]
+
+\begin{figure}[H]
+\centering
+
+\resizebox{0.9\textwidth}{!}{
+
+\begin{tikzpicture}
+
+\fill[lightgray,rounded corners=3pt]
+(0,0) rectangle (12,0.8);
+
+\fill[green!50!black,rounded corners=3pt]
+(0,0) rectangle (12,0.8);
+
+\node[white,font=\bfseries]
+at (6,0.4) {7 of 7 Manual Checks Passed};
+
+\node[font=\small,align=center]
+at (6,-0.6)
+{100\% pass rate for the reported manual checks};
+
+\end{tikzpicture}
+
+}
+
+\caption{Manual Functional Testing Summary}
+
+\end{figure}
+
+The calculated percentage applies exclusively
+to the seven executed manual test scenarios.
+It does not establish complete application
+correctness, security or scalability.
+
+% ==================================================
+% ANALYSIS
+% ==================================================
+
+\section{Analysis}
+
+The evaluation demonstrates that the principal
+complaint registration and resolution workflow
+operates successfully.
+
+\begin{itemize}
+
+\item \textbf{Objective Achievement:}
+
+The prototype demonstrates student authentication,
+complaint submission, administrator status updates
+and student-side status verification.
+
+\item \textbf{System Integration:}
+
+The successful workflow demonstrates interaction
+between the presentation layer, Flask application
+and SQLite database.
+
+\item \textbf{Data Management:}
+
+Persistent relational storage provides a structured
+approach to organizing user and complaint records.
+
+\item \textbf{Technical Considerations:}
+
+Authentication, user permissions, input validation
+and database consistency are important aspects
+of the application design.
+
+\item \textbf{Limitations:}
+
+Formal load testing, automated regression testing
+and independent security assessment remain pending.
+
+\end{itemize}
+
+The results indicate that CampusFix is suitable
+for demonstrating its intended academic
+prototype workflow.
+
+% ==================================================
+% CHAPTER 4: CONCLUSION
+% ==================================================
+
+\chapter{Conclusion}
+
+\section{Summary of Work}
+
+CampusFix was developed as a web-based campus
+complaint management system that provides a
+centralized platform for reporting and monitoring
+infrastructure-related issues.
+
+The project combines Software Engineering
+concepts with practical web application development.
+
+The system provides separate student and
+administrator interfaces, authentication,
+complaint management and persistent database
+storage.
+
+The principal functional workflow was successfully
+verified through manual testing.
+
+UML diagrams, database modelling and an SDLC
+model were documented to represent the organization
+and behaviour of the application.
+
+The project demonstrates the connection between
+software requirements, system design, implementation
+and functional verification.
+
+\section{Key Findings}
+
+\begin{itemize}
+
+\item \textbf{Finding 1:}
+
+A centralized digital platform can provide
+structured complaint registration and
+status tracking.
+
+\item \textbf{Finding 2:}
+
+Role-based authentication enables separate
+responsibilities for students and administrators.
+
+\item \textbf{Finding 3:}
+
+A lightweight relational database is sufficient
+for the intended local academic prototype.
+
+\item \textbf{Finding 4:}
+
+UML diagrams provide a structured representation
+of system behaviour, architecture and
+conceptual relationships.
+
+\item \textbf{Finding 5:}
+
+The successful manual workflow demonstrates
+functional interaction between the application
+components.
+
+\end{itemize}
+
+\section{Future Work and Recommendations}
+
+The CampusFix application can be extended
+through the following improvements:
+
+\begin{enumerate}
+
+\item Integration with institutional email
+authentication and single sign-on.
+
+\item Automated email and mobile notifications
+for complaint status updates.
+
+\item Complaint priority classification and
+maintenance staff assignment.
+
+\item Support for image attachments and
+supporting documents.
+
+\item Advanced analytics and administrative
+reporting.
+
+\item Migration to a scalable database for
+larger institutional deployments.
+
+\item Secure cloud deployment with production
+configuration and HTTPS.
+
+\item Implementation of automated regression,
+performance and security testing.
+
+\item Administrative audit logs and complaint
+resolution deadlines.
+
+\item Development of a dedicated mobile
+application.
+
+\end{enumerate}
+
+\section{Final Remarks}
+
+The development of CampusFix demonstrates how
+Software Engineering principles can be applied
+to a practical campus-related problem.
+
+The project integrates requirement specification,
+system architecture, UML modelling, relational
+database design, software implementation and
+functional evaluation.
+
+The completed prototype establishes a foundation
+for further development into a comprehensive
+institutional grievance management platform.
+
+Additional security verification, scalability
+assessment and institutional integration would
+be necessary before real-world deployment.
+
+% ==================================================
+% REFERENCES
+% ==================================================
+
+\clearpage
+
+\addcontentsline{toc}{chapter}{Bibliography}
+
+\begin{thebibliography}{99}
+
+\bibitem{python}
+
+Python Software Foundation.
+
+\textit{Python Documentation}.
+
+\url{https://docs.python.org/3/}
+
+\bibitem{flask}
+
+Pallets Projects.
+
+\textit{Flask Documentation}.
+
+\url{https://flask.palletsprojects.com/}
+
+\bibitem{sqlite}
+
+SQLite Development Team.
+
+\textit{SQLite Documentation}.
+
+\url{https://www.sqlite.org/docs.html}
+
+\bibitem{uml}
+
+Object Management Group.
+
+\textit{Unified Modeling Language, Version 2.5.1}.
+
+2017.
+
+\url{https://www.omg.org/spec/UML/}
+
+\bibitem{tikz}
+
+Till Tantau.
+
+\textit{The TikZ and PGF Packages}.
+
+\url{https://ctan.org/pkg/pgf}
+
+\bibitem{tiet}
+
+Thapar Institute of Engineering and Technology.
+
+\textit{UCS503 Semester Project Guidelines}.
+
+\url{https://tiet-ucs503.github.io/semester-project/}
+
+\bibitem{campusfix}
+
+\textit{CampusFix Application Source Code
+and Project Documentation}.
+
+2026.
+
+\end{thebibliography}
+
+\end{document}
